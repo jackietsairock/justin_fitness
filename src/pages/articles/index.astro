@@ -1,21 +1,4 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import SiteHeader from "../../components/SiteHeader.jsx";
-import SiteFooter from "../../components/SiteFooter.jsx";
-import BlogPosts from "../../components/BlogPosts.astro";
-import { articles } from "../../data/articles.js";
+import ArticleIndex from "../../components/ArticleIndex.astro";
 ---
-<BaseLayout title="健身知識｜Justin Fitness" description="從訓練前熱身到建立運動習慣，給健身初學者的實用短文。" canonical="/articles/">
-  <Fragment slot="site-header">
-    <SiteHeader client:load />
-  </Fragment>
-  <main id="main-content">
-    <header class="mx-auto max-w-6xl px-6 pt-16 sm:px-10 sm:pt-24">
-      <p class="text-xs font-semibold tracking-[0.22em] text-primary-200">TRAINING NOTES</p>
-      <h1 class="mt-4 font-display text-4xl text-white sm:text-5xl">健身知識</h1>
-      <p class="mt-4 max-w-xl leading-relaxed text-gray-300">從熱身、訓練紀錄到運動習慣，每次練好一件事。</p>
-    </header>
-    <BlogPosts posts={articles} showHeader={false} />
-  </main>
-  <SiteFooter />
-</BaseLayout>
+<ArticleIndex />

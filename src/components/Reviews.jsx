@@ -1,3 +1,4 @@
+import { defaultLanguage, translate } from "../data/i18n.js";
 import React from "react";
 
 const starIcons = (rating) => {
@@ -41,7 +42,8 @@ const starIcons = (rating) => {
   });
 };
 
-const Reviews = ({ reviews }) => {
+const Reviews = ({ reviews, locale = defaultLanguage }) => {
+  const t = (text) => translate(text, locale);
   if (!reviews?.length) return null;
 
   return (
@@ -50,17 +52,17 @@ const Reviews = ({ reviews }) => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 id="reviews-title" className="font-display text-3xl text-white sm:text-4xl">
-              Google 評論｜看學員怎麼說
+              {t("Google 評論｜看學員怎麼說")}
             </h2>
             <p className="mt-2 text-gray-300">
-              真實學員回饋，見證 Justin 教練的專業與陪伴。
+              {t("真實學員回饋，見證 Justin 教練的專業與陪伴。")}
             </p>
           </div>
           <a
             href="https://maps.app.goo.gl/"
             className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-gray-200 transition hover:border-primary-400/70 hover:text-primary-200"
           >
-            觀看更多評論
+            {t("觀看更多評論")}
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -92,7 +94,8 @@ const Reviews = ({ reviews }) => {
                 dateTime={review.date}
                 className="mt-6 block text-xs uppercase tracking-[0.28em] text-gray-500"
               >
-                {new Date(review.date).toLocaleDateString("zh-TW", {
+                {new Date(review.date).toLocaleDateString(locale, {
+                  timeZone: "UTC",
                   year: "numeric",
                   month: "short",
                   day: "numeric",

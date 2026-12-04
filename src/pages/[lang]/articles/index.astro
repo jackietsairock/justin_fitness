@@ -1,0 +1,8 @@
+---
+import ArticleIndex from "../../../components/ArticleIndex.astro";
+import { alternateLanguages } from "../../../data/i18n.js";
+export function getStaticPaths() {
+  return alternateLanguages.map(({ code }) => ({ params: { lang: code }, props: { locale: code } }));
+}
+---
+<ArticleIndex locale={Astro.props.locale} />

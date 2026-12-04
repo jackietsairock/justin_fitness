@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.jsx";
+import SiteFooter from "./SiteFooter.jsx";
+import BlogPosts from "./BlogPosts.astro";
+import { articles as sourceArticles } from "../data/articles.js";
+import { defaultLanguage, localizedPath, translate, translateData } from "../data/i18n.js";
+const { locale = defaultLanguage, post: sourcePost } = Astro.props;
+const t = (text) => translate(text, locale);
+const pagePath = "/articles/";
+const articles = sourceArticles.map((post) => ({ ...translateData(post, locale), url: localizedPath(post.url, locale) }));
+---
+<BaseLayout locale={locale} pagePath={pagePath} title={t("健身知識") + "｜Justin Fitness"} description={t("從訓練前熱身到建立運動習慣，給健身初學者的實用短文。")} canonical={localizedPath(pagePath, locale)}>
+  <Fragment slot="site-header">
+    <SiteHeader client:load locale={locale} pagePath={pagePath} />
+  </Fragment>
+  <main id="main-content">
+    <header class="mx-auto max-w-6xl px-6 pt-16 sm:px-10 sm:pt-24">
+      <p class="text-xs font-semibold tracking-[0.22em] text-primary-200">TRAINING NOTES</p>
+      <h1 class="mt-4 font-display text-4xl text-white sm:text-5xl">{t("健身知識")}</h1>
+      <p class="mt-4 max-w-xl leading-relaxed text-gray-300">{t("從熱身、訓練紀錄到運動習慣，每次練好一件事。")}</p>
+    </header>
+    <BlogPosts locale={locale} posts={articles} showHeader={false} />
+  </main>
+  <SiteFooter locale={locale} />
+</BaseLayout>

@@ -1,6 +1,8 @@
+import { defaultLanguage, translate } from "../data/i18n.js";
 import React from "react";
 
-const ProgramHighlights = ({ items }) => {
+const ProgramHighlights = ({ items, locale = defaultLanguage }) => {
+  const t = (text) => translate(text, locale);
   if (!items?.length) return null;
 
   return (
@@ -12,10 +14,10 @@ const ProgramHighlights = ({ items }) => {
       <div className="mx-auto max-w-5xl px-6 sm:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="programs-title" className="font-display text-3xl text-white sm:text-4xl">
-            Justin 為你打造的訓練核心
+            {t("Justin 為你打造的訓練核心")}
           </h2>
           <p className="mt-4 text-gray-300">
-            每堂課都建立在評估結果與科學化訓練架構上，讓每一次動作都直指目標。
+            {t("每堂課都建立在評估結果與科學化訓練架構上，讓每一次動作都直指目標。")}
           </p>
         </div>
 

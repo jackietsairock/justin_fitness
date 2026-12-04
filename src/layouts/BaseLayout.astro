@@ -1,7 +1,9 @@
 ---
 import "../styles/global.css";
+import { languageFor, languages, localizedPath } from "../data/i18n.js";
 
 const {
+  pagePath = "/",
   title = "Justin Fitness | 個人健身教練",
   description = "Justin 個人健身教練，客製化訓練與營養規劃，打造專屬於你的強大體態。",
   canonical = "https://justin.jackiedesign.tw",
@@ -51,7 +53,7 @@ const sitemapUrl = new URL("/sitemap.xml", siteUrl).toString();
     <meta name="theme-color" content="#020617" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale" content={languageFor(locale).og} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -63,6 +65,8 @@ const sitemapUrl = new URL("/sitemap.xml", siteUrl).toString();
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="canonical" href={canonicalUrl} />
+    {languages.map((language) => <link rel="alternate" hreflang={language.code} href={new URL(localizedPath(pagePath, language.code), siteUrl)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(pagePath, siteUrl)} />
     <link rel="sitemap" type="application/xml" href={sitemapUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link

@@ -1,6 +1,8 @@
+import { defaultLanguage, translate } from "../data/i18n.js";
 import React from "react";
 
-const LatestNews = ({ items }) => {
+const LatestNews = ({ items, locale = defaultLanguage }) => {
+  const t = (text) => translate(text, locale);
   if (!items?.length) return null;
 
   return (
@@ -14,17 +16,17 @@ const LatestNews = ({ items }) => {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 id="news-title" className="font-display text-3xl text-white sm:text-4xl">
-              最新動態
+              {t("最新動態")}
             </h2>
             <p className="mt-2 text-gray-300">
-              即時掌握 Justin Fitness 最新課程、活動與專業更新。
+              {t("即時掌握 Justin Fitness 最新課程、活動與專業更新。")}
             </p>
           </div>
           <a
             href="#contact"
             className="inline-flex items-center gap-2 rounded-full border border-primary-400/60 px-5 py-2 text-sm font-semibold text-primary-200 transition hover:bg-primary-500/20"
           >
-            前往預約
+            {t("前往預約")}
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -39,7 +41,8 @@ const LatestNews = ({ items }) => {
                 dateTime={item.date}
                 className="text-xs font-semibold uppercase tracking-[0.28em] text-primary-200"
               >
-                {new Date(item.date).toLocaleDateString("zh-TW", {
+                {new Date(item.date).toLocaleDateString(locale, {
+                  timeZone: "UTC",
                   year: "numeric",
                   month: "2-digit",
                   day: "2-digit",
@@ -55,7 +58,7 @@ const LatestNews = ({ items }) => {
                 className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-200 hover:text-primary-100"
                 href={item.url}
               >
-                詳細內容
+                {t("詳細內容")}
                 <span aria-hidden="true">↗</span>
               </a>
             </article>

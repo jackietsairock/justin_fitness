@@ -1,6 +1,8 @@
+import { defaultLanguage, translate } from "../data/i18n.js";
 import React from "react";
 
-const ContactSection = ({ contact, socials }) => {
+const ContactSection = ({ contact, socials, locale = defaultLanguage }) => {
+  const t = (text) => translate(text, locale);
   if (!contact) return null;
 
   const handleSubmit = (event) => {
@@ -20,18 +22,18 @@ const ContactSection = ({ contact, socials }) => {
       performance: "運動表現提升",
       others: "其他",
     };
-    const goalLabel = goalLabels[goal] ?? "未指定";
-    const subject = `[網站諮詢] ${name}－${goalLabel}`;
+    const goalLabel = t(goalLabels[goal] ?? "未指定");
+    const subject = `[${t("網站諮詢")}] ${name} – ${goalLabel}`;
     const body = [
-      "諮詢報名資料",
+      t("諮詢報名資料"),
       "",
-      `姓名：${name}`,
-      `聯絡電話：${phone}`,
-      `Email：${email || "未填寫"}`,
-      `訓練目標：${goalLabel}`,
+      `${t("姓名")}: ${name}`,
+      `${t("聯絡電話")}: ${phone}`,
+      `Email: ${email || t("未填寫")}`,
+      `${t("訓練目標")}: ${goalLabel}`,
       "",
-      "想說的話：",
-      message || "未填寫",
+      `${t("想說的話")}:`,
+      message || t("未填寫"),
     ].join("\n");
 
     window.location.href = `mailto:justine120404@gmail.com?subject=${encodeURIComponent(
@@ -53,20 +55,20 @@ const ContactSection = ({ contact, socials }) => {
       <div className="mx-auto grid max-w-6xl gap-12 px-6 sm:px-10 lg:grid-cols-2">
         <div>
           <h2 id="contact-title" className="font-display text-3xl text-white sm:text-4xl">
-            預約 Justin，一起打造強大體態
+            {t("預約 Justin，一起打造強大體態")}
           </h2>
           <p className="mt-4 text-gray-300">
-            填寫表單或直接聯繫我們，預約體驗課程可獲得 30 分鐘動作評估與客製化訓練建議。
+            {t("填寫表單或直接聯繫我們，預約體驗課程可獲得 30 分鐘動作評估與客製化訓練建議。")}
           </p>
 
           <div className="mt-10 space-y-6">
             <div>
               <p className="text-xs uppercase tracking-[0.28em] text-primary-200">
-                聯絡資訊
+                {t("聯絡資訊")}
               </p>
               <address className="mt-3 space-y-2 text-sm not-italic text-gray-200">
                 <a href={`tel:${contact.phone}`} className="block hover:text-primary-200">
-                  電話：{contact.phone}
+                  {t("電話：")}{contact.phone}
                 </a>
                 <a href={`mailto:${contact.email}`} className="block hover:text-primary-200">
                   Email：{contact.email}
@@ -77,14 +79,14 @@ const ContactSection = ({ contact, socials }) => {
                   rel="noreferrer"
                   className="block hover:text-primary-200"
                 >
-                  地址：{contact.address}
+                  {t("地址：")}{contact.address}
                 </a>
               </address>
             </div>
 
             <div>
               <p className="text-xs uppercase tracking-[0.28em] text-primary-200">
-                營業時間
+                {t("營業時間")}
               </p>
               <dl className="mt-3 space-y-2 text-sm text-gray-200">
                 {contact.businessHours?.map((item) => (
@@ -99,7 +101,7 @@ const ContactSection = ({ contact, socials }) => {
             {socials?.length ? (
               <div>
                 <p className="text-xs uppercase tracking-[0.28em] text-primary-200">
-                  社群媒體
+                  {t("社群媒體")}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-3 text-sm">
                   {socials.map((social) => (
@@ -124,21 +126,21 @@ const ContactSection = ({ contact, socials }) => {
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
               <label htmlFor="name" className="text-sm font-medium text-gray-200">
-                姓名
+                {t("姓名")}
               </label>
               <input
                 id="name"
                 name="name"
                 type="text"
                 required
-                placeholder="請輸入您的姓名"
+                placeholder={t("請輸入您的姓名")}
                 className="mt-2 w-full rounded-xl border border-white/10 bg-midnight/80 px-4 py-3 text-sm text-white outline-none transition focus:border-primary-400"
               />
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="phone" className="text-sm font-medium text-gray-200">
-                  聯絡電話
+                  {t("聯絡電話")}
                 </label>
                 <input
                   id="phone"
@@ -164,29 +166,29 @@ const ContactSection = ({ contact, socials }) => {
             </div>
             <div>
               <label htmlFor="goal" className="text-sm font-medium text-gray-200">
-                訓練目標
+                {t("訓練目標")}
               </label>
               <select
                 id="goal"
                 name="goal"
                 className="mt-2 w-full rounded-xl border border-white/10 bg-midnight/80 px-4 py-3 text-sm text-white outline-none transition focus:border-primary-400"
               >
-                <option value="fat-loss">減脂塑形</option>
-                <option value="muscle">增肌強化</option>
-                <option value="corrective">體態矯正</option>
-                <option value="performance">運動表現提升</option>
-                <option value="others">其他</option>
+                <option value="fat-loss">{t("減脂塑形")}</option>
+                <option value="muscle">{t("增肌強化")}</option>
+                <option value="corrective">{t("體態矯正")}</option>
+                <option value="performance">{t("運動表現提升")}</option>
+                <option value="others">{t("其他")}</option>
               </select>
             </div>
             <div>
               <label htmlFor="message" className="text-sm font-medium text-gray-200">
-                想說的話
+                {t("想說的話")}
               </label>
               <textarea
                 id="message"
                 name="message"
                 rows={4}
-                placeholder="請描述您的訓練歷程、目前狀況或想諮詢的內容"
+                placeholder={t("請描述您的訓練歷程、目前狀況或想諮詢的內容")}
                 className="mt-2 w-full rounded-xl border border-white/10 bg-midnight/80 px-4 py-3 text-sm text-white outline-none transition focus:border-primary-400"
               />
             </div>
@@ -194,10 +196,10 @@ const ContactSection = ({ contact, socials }) => {
               type="submit"
               className="w-full rounded-full bg-primary-500 px-6 py-3 font-semibold text-white transition hover:bg-primary-400"
             >
-              開啟 Email 送出預約
+              {t("開啟 Email 送出預約")}
             </button>
             <p className="text-xs text-gray-500">
-              點擊後會開啟您的郵件程式，請確認內容並按下寄出。
+              {t("點擊後會開啟您的郵件程式，請確認內容並按下寄出。")}
             </p>
           </form>
         </div>

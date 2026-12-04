@@ -1,6 +1,8 @@
+import { defaultLanguage, localizedPath, translate } from "../data/i18n.js";
 import React from "react";
 
-const SiteFooter = () => {
+const SiteFooter = ({ locale = defaultLanguage }) => {
+  const t = (text) => translate(text, locale);
   const year = new Date().getFullYear();
 
   return (
@@ -9,44 +11,44 @@ const SiteFooter = () => {
         <div>
           <p className="text-base font-semibold text-white">Justin Fitness</p>
           <p className="mt-2 max-w-xs text-sm text-gray-400">
-            以專業、一致性與陪伴，協助每位學員建立可長期維持的健康體態。
+            {t("以專業、一致性與陪伴，協助每位學員建立可長期維持的健康體態。")}
           </p>
         </div>
         <div>
-          <p className="text-sm font-semibold text-gray-200">快速導覽</p>
+          <p className="text-sm font-semibold text-gray-200">{t("快速導覽")}</p>
           <ul className="mt-3 space-y-2">
             <li>
-              <a href="/#news" className="hover:text-primary-200">
-                最新消息
+              <a href={localizedPath("/#news", locale)} className="hover:text-primary-200">
+                {t("最新消息")}
               </a>
             </li>
             <li>
-              <a href="/#programs" className="hover:text-primary-200">
-                訓練方案
+              <a href={localizedPath("/#programs", locale)} className="hover:text-primary-200">
+                {t("訓練方案")}
               </a>
             </li>
             <li>
-              <a href="/articles/" className="hover:text-primary-200">
-                健身知識
+              <a href={localizedPath("/articles/", locale)} className="hover:text-primary-200">
+                {t("健身知識")}
               </a>
             </li>
             <li>
-              <a href="/#contact" className="hover:text-primary-200">
-                聯絡我們
+              <a href={localizedPath("/#contact", locale)} className="hover:text-primary-200">
+                {t("聯絡我們")}
               </a>
             </li>
           </ul>
         </div>
         <div>
-          <p className="text-sm font-semibold text-gray-200">聲明</p>
+          <p className="text-sm font-semibold text-gray-200">{t("聲明")}</p>
           <p className="mt-3 text-xs leading-relaxed text-gray-500">
-            本網站提供的資訊僅供教育用途，實際訓練請遵從 Justin 教練專業指導，並在任何有疾病或受傷狀況下先行諮詢專業醫師。
+            {t("本網站提供的資訊僅供教育用途，實際訓練請遵從 Justin 教練專業指導，並在任何有疾病或受傷狀況下先行諮詢專業醫師。")}
           </p>
         </div>
       </div>
       <div className="mt-8 border-t border-white/5 pt-6">
         <p className="text-center text-xs text-gray-600">
-          © {year} <a href="https://jackiedesign.tw">Jackie設計</a>. All rights reserved.
+          © {year} <a href="https://jackiedesign.tw">{t("Jackie設計")}</a>. All rights reserved.
         </p>
       </div>
     </footer>

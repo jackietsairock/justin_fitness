@@ -1,3 +1,4 @@
+import { alternateLanguages, localizedPath } from "../data/i18n.js";
 import { articles } from "../data/articles.js";
 import { siteMeta, sitemapEntries } from "../data/siteContent.js";
 
@@ -6,7 +7,8 @@ function buildUrl(path) {
 }
 
 export function GET() {
-  const urls = [...sitemapEntries, { path: "/articles/" }, ...articles.map(({ url }) => ({ path: url }))]
+  const baseEntries = [...sitemapEntries, { path: "/articles/" }, ...articles.map(({ url }) => ({ path: url }))];
+  const urls = [...baseEntries, ...alternateLanguages.flatMap(({ code }) => baseEntries.map((entry) => ({ ...entry, path: localizedPath(entry.path, code) })))]
     .map((entry) => {
       const lastModifiedTag = entry.lastModified
         ? `<lastmod>${new Date(entry.lastModified).toISOString()}</lastmod>`

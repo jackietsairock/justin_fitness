@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  contactInfo,
+  galleryImages,
+  googleReviews,
+  heroContent,
+  latestNews,
+  programHighlights,
+  siteMeta,
+  socialLinks,
+  structuredData as originalStructuredData,
+} from "../data/siteContent.js";
+import SiteHeader from "./SiteHeader.jsx";
+import Banner from "./Banner.jsx";
+import ProgramHighlights from "./ProgramHighlights.jsx";
+import LatestNews from "./LatestNews.jsx";
+import Gallery from "./Gallery.jsx";
+import BlogPosts from "./BlogPosts.astro";
+import { articles as sourceArticles } from "../data/articles.js";
+import Reviews from "./Reviews.jsx";
+import ContactSection from "./ContactSection.jsx";
+import SiteFooter from "./SiteFooter.jsx";
+import { defaultLanguage, localizedPath, translate, translateData } from "../data/i18n.js";
+const { locale = defaultLanguage } = Astro.props;
+const pagePath = "/";
+const t = (text) => translate(text, locale);
+const tr = (value) => translateData(value, locale);
+const articles = sourceArticles.map((post) => ({ ...tr(post), url: localizedPath(post.url, locale) }));
+const structuredData = locale === defaultLanguage ? originalStructuredData
+  : originalStructuredData.slice(0, 2).map((item) => ({
+      ...tr(item),
+      "@id": new URL(localizedPath(pagePath, locale) + (item["@type"] === "WebSite" ? "#website" : "#webpage"), siteMeta.siteUrl).href,
+      url: new URL(localizedPath(pagePath, locale), siteMeta.siteUrl).href,
+      inLanguage: locale,
+    }));
+---
+
+<BaseLayout
+  pagePath={pagePath}
+  title={t(siteMeta.title)}
+  description={t(siteMeta.description)}
+  canonical={localizedPath(pagePath, locale)}
+  siteName={siteMeta.siteName}
+  keywords={locale === defaultLanguage ? siteMeta.keywords : ""}
+  ogImage={siteMeta.ogImage}
+  ogImageAlt={t(siteMeta.ogImageAlt)}
+  locale={locale}
+  structuredData={structuredData}
+>
+  <Fragment slot="site-header">
+    <SiteHeader client:load locale={locale} pagePath={pagePath} />
+  </Fragment>
+  <main id="main-content">
+    <Banner client:load content={tr(heroContent)} />
+
+    <section class="bg-midnight py-20" aria-labelledby="about-heading">
+      <div class="mx-auto flex max-w-5xl flex-col gap-10 px-6 sm:px-10 lg:flex-row lg:items-start">
+        <div class="lg:w-2/5">
+          <h2 id="about-heading" class="font-display text-3xl text-white sm:text-4xl">
+            {t("台北大同區一對一私人教練，陪你建立長期訓練習慣")}
+          </h2>
+          <p class="mt-5 text-sm leading-relaxed text-gray-300">
+            {t("Justin 擁有 AFAA 國際證照，在重量訓練、矯正運動與運動營養上具備扎實背景，於台北市大同區提供一對一私人教練、體態雕塑、增肌減脂與營養規劃服務，透過科學化訓練與生活管理，與你建立長期合作關係。")}
+          </p>
+        </div>
+        <div class="grid gap-6 lg:w-3/5">
+          <article class="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <h3 class="text-lg font-semibold text-white">{t("客製化訓練藍圖")}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-gray-300">
+              {t("從動作功能評估、肌力測試到生活型態分析，打造專屬於你的週期化訓練計畫。")}
+            </p>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <h3 class="text-lg font-semibold text-white">{t("數據追蹤與回饋")}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-gray-300">
+              {t("每週更新訓練數據與影片回顧，並提供調整建議，確保每一步都朝著目標前進。")}
+            </p>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <h3 class="text-lg font-semibold text-white">{t("生活整合策略")}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-gray-300">
+              {t("協助你在忙碌行程中維持營養攝取、睡眠與壓力管理，以穩定累積訓練成果。")}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <ProgramHighlights locale={locale} client:visible items={tr(programHighlights)} />
+    <LatestNews locale={locale} client:visible items={tr(latestNews)} />
+    <Gallery locale={locale} client:visible images={tr(galleryImages)} />
+    <BlogPosts locale={locale} posts={articles} />
+    <Reviews locale={locale} client:visible reviews={tr(googleReviews)} />
+    <ContactSection locale={locale} client:load contact={tr(contactInfo)} socials={tr(socialLinks)} />
+  </main>
+  <SiteFooter locale={locale} client:visible />
+</BaseLayout>

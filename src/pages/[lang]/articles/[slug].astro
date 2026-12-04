@@ -1,0 +1,13 @@
+---
+import ArticlePage from "../../../components/ArticlePage.astro";
+import { alternateLanguages } from "../../../data/i18n.js";
+import { articles } from "../../../data/articles.js";
+export function getStaticPaths() {
+  return alternateLanguages.flatMap(({ code }) => articles.map((post) => ({
+    params: { lang: code, slug: post.slug },
+    props: { locale: code, post },
+  })));
+}
+const { locale, post } = Astro.props;
+---
+<ArticlePage locale={locale} post={post} />

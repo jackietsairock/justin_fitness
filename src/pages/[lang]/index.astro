@@ -1,0 +1,8 @@
+---
+import HomePage from "../../components/HomePage.astro";
+import { alternateLanguages } from "../../data/i18n.js";
+export function getStaticPaths() {
+  return alternateLanguages.map(({ code }) => ({ params: { lang: code }, props: { locale: code } }));
+}
+---
+<HomePage locale={Astro.props.locale} />

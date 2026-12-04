@@ -1,6 +1,8 @@
+import { defaultLanguage, translate } from "../data/i18n.js";
 import React from "react";
 
-const Gallery = ({ images }) => {
+const Gallery = ({ images, locale = defaultLanguage }) => {
+  const t = (text) => translate(text, locale);
   if (!images?.length) return null;
 
   return (
@@ -9,14 +11,14 @@ const Gallery = ({ images }) => {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 id="gallery-title" className="font-display text-3xl text-white sm:text-4xl">
-              訓練現場與成果
+              {t("訓練現場與成果")}
             </h2>
             <p className="mt-3 text-sm text-gray-300">
-              紀錄每一次突破與蜕變，讓努力的瞬間被看見。
+              {t("紀錄每一次突破與蜕變，讓努力的瞬間被看見。")}
             </p>
           </div>
           <p className="text-xs uppercase tracking-[0.28em] text-primary-200">
-            #justinfitness #強大體態
+            {t("#justinfitness #強大體態")}
           </p>
         </div>
 
