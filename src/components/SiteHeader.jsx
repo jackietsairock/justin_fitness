@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 
 const navigation = [
-  { label: "首頁", href: "#hero" },
-  { label: "最新消息", href: "#news" },
-  { label: "訓練服務", href: "#programs" },
-  { label: "相片圖集", href: "#gallery" },
-  { label: "網站文章", href: "#articles" },
-  { label: "評論推薦", href: "#reviews" },
-  { label: "聯絡方式", href: "#contact" },
+  { label: "首頁", href: "/#hero" },
+  { label: "最新消息", href: "/#news" },
+  { label: "訓練服務", href: "/#programs" },
+  { label: "相片圖集", href: "/#gallery" },
+  { label: "健身知識", href: "/articles/" },
+  { label: "評論推薦", href: "/#reviews" },
+  { label: "聯絡方式", href: "/#contact" },
 ];
 
 const SiteHeader = () => {
@@ -16,7 +16,7 @@ const SiteHeader = () => {
   return (
     <header className="sticky top-0 z-40 border-b border-white/5 bg-midnight/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <a href="#hero" className="flex items-center gap-3 text-white">
+        <a href="/#hero" className="flex items-center gap-3 text-white">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500/30 font-display text-xl text-primary-200">
             <img src="/favicon.svg" alt="Logo" className="w-full h-full" />
           </span>
@@ -44,7 +44,7 @@ const SiteHeader = () => {
 
         <div className="hidden lg:block">
           <a
-            href="#contact"
+            href="/#contact"
             className="rounded-full bg-primary-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-400"
           >
             預約體驗
@@ -56,7 +56,7 @@ const SiteHeader = () => {
           className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-gray-200 transition hover:border-primary-400 hover:text-primary-200 lg:hidden"
           onClick={() => setIsMenuOpen((prev) => !prev)}
           aria-expanded={isMenuOpen}
-          aria-label="Toggle navigation menu"
+          aria-label="切換網站導覽"
         >
           <span className="sr-only">Menu</span>
           <svg
@@ -95,7 +95,7 @@ const SiteHeader = () => {
             ))}
           </div>
           <a
-            href="#contact"
+            href="/#contact"
             className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-primary-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-400"
             onClick={() => setIsMenuOpen(false)}
           >

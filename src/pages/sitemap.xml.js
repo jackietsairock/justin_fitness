@@ -1,3 +1,4 @@
+import { articles } from "../data/articles.js";
 import { siteMeta, sitemapEntries } from "../data/siteContent.js";
 
 function buildUrl(path) {
@@ -5,7 +6,7 @@ function buildUrl(path) {
 }
 
 export function GET() {
-  const urls = sitemapEntries
+  const urls = [...sitemapEntries, { path: "/articles/" }, ...articles.map(({ url }) => ({ path: url }))]
     .map((entry) => {
       const lastModifiedTag = entry.lastModified
         ? `<lastmod>${new Date(entry.lastModified).toISOString()}</lastmod>`

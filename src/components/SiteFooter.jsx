@@ -16,22 +16,22 @@ const SiteFooter = () => {
           <p className="text-sm font-semibold text-gray-200">快速導覽</p>
           <ul className="mt-3 space-y-2">
             <li>
-              <a href="#news" className="hover:text-primary-200">
+              <a href="/#news" className="hover:text-primary-200">
                 最新消息
               </a>
             </li>
             <li>
-              <a href="#programs" className="hover:text-primary-200">
+              <a href="/#programs" className="hover:text-primary-200">
                 訓練方案
               </a>
             </li>
             <li>
-              <a href="#articles" className="hover:text-primary-200">
-                專業文章
+              <a href="/articles/" className="hover:text-primary-200">
+                健身知識
               </a>
             </li>
             <li>
-              <a href="#contact" className="hover:text-primary-200">
+              <a href="/#contact" className="hover:text-primary-200">
                 聯絡我們
               </a>
             </li>

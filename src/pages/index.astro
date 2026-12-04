@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
-  blogPosts,
   contactInfo,
   galleryImages,
   googleReviews,
@@ -17,7 +16,8 @@ import Banner from "../components/Banner.jsx";
 import ProgramHighlights from "../components/ProgramHighlights.jsx";
 import LatestNews from "../components/LatestNews.jsx";
 import Gallery from "../components/Gallery.jsx";
-import BlogPosts from "../components/BlogPosts.jsx";
+import BlogPosts from "../components/BlogPosts.astro";
+import { articles } from "../data/articles.js";
 import Reviews from "../components/Reviews.jsx";
 import ContactSection from "../components/ContactSection.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
@@ -76,7 +76,7 @@ import SiteFooter from "../components/SiteFooter.jsx";
     <ProgramHighlights client:visible items={programHighlights} />
     <LatestNews client:visible items={latestNews} />
     <Gallery client:visible images={galleryImages} />
-    <BlogPosts client:visible posts={blogPosts} />
+    <BlogPosts posts={articles} />
     <Reviews client:visible reviews={googleReviews} />
     <ContactSection client:load contact={contactInfo} socials={socialLinks} />
   </main>
