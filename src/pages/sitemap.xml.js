@@ -7,6 +7,7 @@ const escapeXml = (value) => value.replace(/[&<>"']/g, (character) => xmlEntitie
 const absoluteUrl = (path) => new URL(path, siteMeta.siteUrl).href;
 
 export function GET() {
+  const lastModifiedByPath = new Map(sitemapEntries.map(({ path, lastModified }) => [path, lastModified]));
   const paths = new Set([
     ...sitemapEntries.map(({ path }) => path),
     "/articles/",
@@ -24,8 +25,10 @@ export function GET() {
         `    <xhtml:link rel="alternate" hreflang="${escapeXml(code)}" href="${escapeXml(url)}" />`)
       .join("\n");
 
+    const lastModified = lastModifiedByPath.get(path);
+    const dateTag = lastModified ? `\n    <lastmod>${escapeXml(lastModified)}</lastmod>` : "";
     return variants.map(({ url }) =>
-      `  <url>\n    <loc>${escapeXml(url)}</loc>\n${alternateLinks}\n  </url>`);
+      `  <url>\n    <loc>${escapeXml(url)}</loc>${dateTag}\n${alternateLinks}\n  </url>`);
   });
 
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>

@@ -54,6 +54,9 @@ const sitemapUrl = new URL("/sitemap.xml", siteUrl).toString();
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={languageFor(locale).og} />
+    {languages.filter((language) => language.code !== locale).map((language) => (
+      <meta property="og:locale:alternate" content={language.og} />
+    ))}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />

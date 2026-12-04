@@ -1,9 +1,9 @@
 const SITE_URL = "https://justin.jackiedesign.tw";
 const SITE_NAME = "Justin Fitness";
-const WEBSITE_ID = `${SITE_URL}#website`;
-const WEBPAGE_ID = `${SITE_URL}#webpage`;
-const BUSINESS_ID = `${SITE_URL}#business`;
-const TRAINER_ID = `${SITE_URL}#trainer`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const WEBPAGE_ID = `${SITE_URL}/#webpage`;
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const TRAINER_ID = `${SITE_URL}/#trainer`;
 const DEFAULT_OG_IMAGE = new URL("/ogImg.png", SITE_URL).toString();
 
 export const siteMeta = {
@@ -177,14 +177,7 @@ export const contactInfo = {
   ],
 };
 
-const averageRating = (
-  googleReviews.reduce((sum, review) => sum + review.rating, 0) / googleReviews.length
-).toFixed(1);
-
-const homeLastModified = [...latestNews, ...googleReviews]
-  .map((item) => item.date)
-  .sort()
-  .at(-1);
+const homeLastModified = "2026-12-04";
 
 export const sitemapEntries = [
   {
@@ -218,6 +211,7 @@ export const structuredData = [
     about: {
       "@id": TRAINER_ID,
     },
+    publisher: { "@id": BUSINESS_ID },
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: siteMeta.ogImage,
@@ -255,33 +249,14 @@ export const structuredData = [
         closes: "23:59",
       },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: averageRating,
-      reviewCount: String(googleReviews.length),
-      bestRating: "5",
-      worstRating: "1",
-    },
-    review: googleReviews.map((review) => ({
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: review.reviewer,
-      },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: String(review.rating),
-        bestRating: "5",
-      },
-      reviewBody: review.content,
-      datePublished: review.date,
-    })),
     makesOffer: programHighlights.map((item) => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
         name: item.name,
         description: item.description,
+        provider: { "@id": BUSINESS_ID },
+        areaServed: { "@type": "City", name: "Taipei" },
       },
     })),
     sameAs: socialLinks.map((link) => link.href),

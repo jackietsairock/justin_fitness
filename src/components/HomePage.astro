@@ -17,11 +17,12 @@ import ProgramHighlights from "./ProgramHighlights.jsx";
 import LatestNews from "./LatestNews.jsx";
 import Gallery from "./Gallery.jsx";
 import BlogPosts from "./BlogPosts.astro";
+import { coachFaq } from "../data/coachFaq.js";
 import { articles as sourceArticles } from "../data/articles.js";
 import Reviews from "./Reviews.jsx";
 import ContactSection from "./ContactSection.jsx";
 import SiteFooter from "./SiteFooter.jsx";
-import { defaultLanguage, localizedPath, translate, translateData } from "../data/i18n.js";
+import { defaultLanguage, languages, localizedPath, translate, translateData } from "../data/i18n.js";
 const { locale = defaultLanguage } = Astro.props;
 const pagePath = "/";
 const coachVideoCopy = {
@@ -50,13 +51,22 @@ const coachVideo = coachVideoCopy[locale] ?? coachVideoCopy[defaultLanguage];
 const t = (text) => translate(text, locale);
 const tr = (value) => translateData(value, locale);
 const articles = sourceArticles.map((post) => ({ ...tr(post), url: localizedPath(post.url, locale) }));
-const structuredData = locale === defaultLanguage ? originalStructuredData
-  : originalStructuredData.slice(0, 2).map((item) => ({
-      ...tr(item),
-      "@id": new URL(localizedPath(pagePath, locale) + (item["@type"] === "WebSite" ? "#website" : "#webpage"), siteMeta.siteUrl).href,
-      url: new URL(localizedPath(pagePath, locale), siteMeta.siteUrl).href,
-      inLanguage: locale,
-    }));
+const faq = coachFaq[locale] ?? coachFaq[defaultLanguage];
+const homeUrl = new URL(localizedPath(pagePath, locale), siteMeta.siteUrl).href;
+const structuredData = originalStructuredData.map((item) => {
+  const schema = tr(item);
+  if (item["@type"] === "WebPage") {
+    return { ...schema, "@id": homeUrl + "#webpage", url: homeUrl, inLanguage: locale };
+  }
+  if (item["@type"] === "WebSite") {
+    return { ...schema, inLanguage: languages.map(({ code }) => code) };
+  }
+  if (item["@type"] === "Person") {
+    const role = { en: "Personal trainer", ko: "퍼스널 트레이너", ja: "パーソナルトレーナー" };
+    return { ...schema, jobTitle: role[locale] ?? item.jobTitle, description: faq.entries[2][1] };
+  }
+  return schema;
+});
 ---
 
 <BaseLayout
@@ -140,6 +150,22 @@ const structuredData = locale === defaultLanguage ? originalStructuredData
     <Gallery locale={locale} client:visible images={tr(galleryImages)} />
     <BlogPosts locale={locale} posts={articles} />
     <Reviews locale={locale} client:visible reviews={tr(googleReviews)} />
+    <section id="faq" class="scroll-mt-24 bg-midnight py-16 sm:py-20" aria-labelledby="faq-heading">
+      <div class="mx-auto max-w-5xl px-6 sm:px-10">
+        <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="faq-heading" class="font-display text-3xl text-white sm:text-4xl">{faq.heading}</h2>
+          <a href="#contact" class="text-sm font-semibold text-white underline underline-offset-4">{faq.booking}</a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {faq.entries.map(([question, answer]) => (
+            <article class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-semibold text-white">{question}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-300 sm:text-base">{answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
     <ContactSection locale={locale} client:load contact={tr(contactInfo)} socials={tr(socialLinks)} />
   </main>
   <SiteFooter locale={locale} client:visible />
