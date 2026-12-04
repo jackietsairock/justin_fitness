@@ -24,6 +24,29 @@ import SiteFooter from "./SiteFooter.jsx";
 import { defaultLanguage, localizedPath, translate, translateData } from "../data/i18n.js";
 const { locale = defaultLanguage } = Astro.props;
 const pagePath = "/";
+const coachVideoCopy = {
+  "zh-Hant-TW": {
+    title: "關於 Justin 教練",
+    description: "想先認識 Justin？點下播放鍵，看看他的訓練方式與一對一教學環境。",
+    fallback: "開啟 Justin 教練介紹影片",
+  },
+  en: {
+    title: "Meet Coach Justin",
+    description: "Press play to get to know Justin and see what one-on-one training with him looks like.",
+    fallback: "Open Coach Justin’s introduction video",
+  },
+  ko: {
+    title: "저스틴 코치 소개",
+    description: "재생 버튼을 눌러 저스틴 코치의 훈련 방식과 일대일 수업 모습을 살펴보세요.",
+    fallback: "저스틴 코치 소개 영상 열기",
+  },
+  ja: {
+    title: "ジャスティンコーチについて",
+    description: "再生ボタンを押して、ジャスティンコーチの指導方法やマンツーマントレーニングの様子をご覧ください。",
+    fallback: "ジャスティンコーチの紹介動画を開く",
+  },
+};
+const coachVideo = coachVideoCopy[locale] ?? coachVideoCopy[defaultLanguage];
 const t = (text) => translate(text, locale);
 const tr = (value) => translateData(value, locale);
 const articles = sourceArticles.map((post) => ({ ...tr(post), url: localizedPath(post.url, locale) }));
@@ -84,6 +107,31 @@ const structuredData = locale === defaultLanguage ? originalStructuredData
             </p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="coach" class="scroll-mt-24 border-y border-white/10 bg-charcoal py-16 sm:py-20" aria-labelledby="coach-heading">
+      <div class="mx-auto grid max-w-5xl items-center gap-8 px-6 sm:px-10 lg:grid-cols-[2fr_3fr] lg:gap-12">
+        <div>
+          <h2 id="coach-heading" class="font-display text-3xl text-white sm:text-4xl">
+            {coachVideo.title}
+          </h2>
+          <p id="coach-video-description" class="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
+            {coachVideo.description}
+          </p>
+        </div>
+        <video
+          class="aspect-video w-full rounded-2xl border border-white/10 bg-black object-contain"
+          controls
+          playsinline
+          preload="none"
+          poster="/images/justin-hero.svg"
+          aria-labelledby="coach-heading"
+          aria-describedby="coach-video-description"
+        >
+          <source src={heroContent.backgroundVideo} type="video/mp4" />
+          <a href={heroContent.backgroundVideo}>{coachVideo.fallback}</a>
+        </video>
       </div>
     </section>
 
