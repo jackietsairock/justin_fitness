@@ -37,7 +37,7 @@ const sitemapUrl = new URL("/sitemap.xml", siteUrl).toString();
 ---
 
 <!doctype html>
-<html lang={locale} class="dark scroll-smooth">
+<html lang={locale} class="dark scroll-smooth scroll-pt-24">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -94,6 +94,7 @@ const sitemapUrl = new URL("/sitemap.xml", siteUrl).toString();
     ))}
   </head>
   <body class="bg-midnight text-gray-100 min-h-screen">
+    <slot name="site-header" />
     <div class="relative overflow-hidden">
       <slot />
     </div>

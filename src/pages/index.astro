@@ -34,7 +34,9 @@ import SiteFooter from "../components/SiteFooter.jsx";
   locale={siteMeta.locale}
   structuredData={structuredData}
 >
-  <SiteHeader client:load />
+  <Fragment slot="site-header">
+    <SiteHeader client:load />
+  </Fragment>
   <main id="main-content">
     <Banner client:load content={heroContent} />
 
