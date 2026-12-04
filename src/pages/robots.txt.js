@@ -1,16 +1,13 @@
 import { siteMeta } from "../data/siteContent.js";
 
 export function GET() {
-  const siteUrl = siteMeta.siteUrl.replace(/\/$/, "");
-  const body = `User-agent: *
+  const sitemapUrl = new URL("/sitemap.xml", siteMeta.siteUrl).href;
+  return new Response(
+    `User-agent: *
 Allow: /
 
-Sitemap: ${siteUrl}/sitemap.xml
-`;
-
-  return new Response(body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
-  });
+Sitemap: ${sitemapUrl}
+`,
+    { headers: { "Content-Type": "text/plain; charset=utf-8" } },
+  );
 }

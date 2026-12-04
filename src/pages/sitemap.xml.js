@@ -1,34 +1,38 @@
-import { alternateLanguages, localizedPath } from "../data/i18n.js";
 import { articles } from "../data/articles.js";
+import { defaultLanguage, languages, localizedPath } from "../data/i18n.js";
 import { siteMeta, sitemapEntries } from "../data/siteContent.js";
 
-function buildUrl(path) {
-  return new URL(path, siteMeta.siteUrl).toString();
-}
+const xmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
+const escapeXml = (value) => value.replace(/[&<>"']/g, (character) => xmlEntities[character]);
+const absoluteUrl = (path) => new URL(path, siteMeta.siteUrl).href;
 
 export function GET() {
-  const baseEntries = [...sitemapEntries, { path: "/articles/" }, ...articles.map(({ url }) => ({ path: url }))];
-  const urls = [...baseEntries, ...alternateLanguages.flatMap(({ code }) => baseEntries.map((entry) => ({ ...entry, path: localizedPath(entry.path, code) })))]
-    .map((entry) => {
-      const lastModifiedTag = entry.lastModified
-        ? `<lastmod>${new Date(entry.lastModified).toISOString()}</lastmod>`
-        : "";
-      const changeFrequencyTag = entry.changeFrequency
-        ? `<changefreq>${entry.changeFrequency}</changefreq>`
-        : "";
-      const priorityTag = entry.priority ? `<priority>${entry.priority}</priority>` : "";
+  const paths = new Set([
+    ...sitemapEntries.map(({ path }) => path),
+    "/articles/",
+    ...articles.map(({ url }) => url),
+  ]);
 
-      return `<url><loc>${buildUrl(entry.path)}</loc>${lastModifiedTag}${changeFrequencyTag}${priorityTag}</url>`;
-    })
-    .join("");
+  const entries = [...paths].flatMap((path) => {
+    const variants = languages.map(({ code }) => ({
+      code,
+      url: absoluteUrl(localizedPath(path, code)),
+    }));
+    const fallback = absoluteUrl(localizedPath(path, defaultLanguage));
+    const alternateLinks = [...variants, { code: "x-default", url: fallback }]
+      .map(({ code, url }) =>
+        `    <xhtml:link rel="alternate" hreflang="${escapeXml(code)}" href="${escapeXml(url)}" />`)
+      .join("\n");
 
-  const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>
-`;
+    return variants.map(({ url }) =>
+      `  <url>\n    <loc>${escapeXml(url)}</loc>\n${alternateLinks}\n  </url>`);
+  });
 
-  return new Response(body, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-    },
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join("\n")}
+</urlset>
+`, {
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
   });
 }
