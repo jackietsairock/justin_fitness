@@ -4,6 +4,7 @@ export const languages = [
   { code: "zh-Hant-TW", prefix: "", label: "繁體中文", short: "中", og: "zh_TW" },
   { code: "en", prefix: "/en", label: "English", short: "EN", og: "en_US" },
   { code: "ko", prefix: "/ko", label: "한국어", short: "한국어", og: "ko_KR" },
+  { code: "ja", prefix: "/ja", label: "日本語", short: "日本語", og: "ja_JP" },
 ];
 
 export const defaultLanguage = languages[0].code;
