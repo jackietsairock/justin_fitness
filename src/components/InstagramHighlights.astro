@@ -1,10 +1,10 @@
 ---
 const { locale = "zh-Hant-TW" } = Astro.props;
 const copy = {
-  "zh-Hant-TW": ["Justin 的 IG 近期貼文", "從健身房到球場，看看 Justin 的訓練紀錄與教練日常。", "前往 Instagram", "在 Instagram 看原文", "貼文", "短片"],
-  en: ["Justin’s recent Instagram posts", "From the gym to the court, see how Justin trains and coaches day to day.", "Visit Instagram", "View original on Instagram", "Post", "Reel"],
-  ko: ["Justin의 인스타그램 최근 게시물", "헬스장에서 코트까지, Justin의 훈련과 코칭 일상을 만나보세요.", "인스타그램 방문", "인스타그램에서 원본 보기", "게시물", "릴스"],
-  ja: ["JustinのInstagram最新投稿", "ジムからコートまで、Justinのトレーニングとコーチングの日常をのぞいてみましょう。", "Instagramへ", "Instagramで元の投稿を見る", "投稿", "リール"],
+  "zh-Hant-TW": ["Justin 的 IG 精選", "從健身房到球場，看看 Justin 的訓練紀錄與教練日常。", "前往 Instagram", "在 Instagram 看原文", "貼文", "短片"],
+  en: ["Justin on Instagram", "From the gym to the court, see how Justin trains and coaches day to day.", "Visit Instagram", "View original on Instagram", "Post", "Reel"],
+  ko: ["Justin의 인스타그램", "헬스장에서 코트까지, Justin의 훈련과 코칭 일상을 만나보세요.", "인스타그램 방문", "인스타그램에서 원본 보기", "게시물", "릴스"],
+  ja: ["JustinのInstagram", "ジムからコートまで、Justinのトレーニングとコーチングの日常をのぞいてみましょう。", "Instagramへ", "Instagramで元の投稿を見る", "投稿", "リール"],
 };
 const [heading, description, profileText, original, post, reel] = copy[locale] ?? copy["zh-Hant-TW"];
 const profile = "https://www.instagram.com/_justin1204/";
