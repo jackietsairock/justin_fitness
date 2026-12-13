@@ -8,13 +8,14 @@ const copy = {
 };
 const [heading, description, profileText, original, post, reel] = copy[locale] ?? copy["zh-Hant-TW"];
 const profile = "https://www.instagram.com/_justin1204/";
+// Profile grid order: pinned posts first, then recent posts by date.
 const posts = [
+  ["p", "DdQ9KeCEoQx", "2026-09-14"],
+  ["reel", "DV-zJlgja8y", "2026-03-17", "fanfan.vision"],
+  ["reel", "DNXrV0xzQBF", "2025-08-15"],
   ["p", "Dg0FB89koRi", "2026-12-11"],
   ["reel", "DgiACJ8P512", "2026-12-04"],
   ["reel", "Dgg1O3KyKQF", "2026-12-03"],
-  ["reel", "DgebkDpSVTG", "2026-12-02"],
-  ["reel", "DgAddNQSP-Q", "2026-11-21"],
-  ["reel", "Df9xsMfyLQP", "2026-11-20"],
 ];
 const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 ---
@@ -29,10 +30,10 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZo
       <a class="inline-flex rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10" href={profile} target="_blank" rel="noopener noreferrer">{profileText} ↗</a>
     </div>
     <ul class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-      {posts.map(([kind, id, date]) => {
+      {posts.map(([kind, id, date, account = "_justin1204"]) => {
         const label = kind === "p" ? post : reel;
         const formattedDate = dateFormat.format(new Date(date + "T00:00:00Z"));
-        const url = profile + kind + "/" + id + "/";
+        const url = "https://www.instagram.com/" + account + "/" + kind + "/" + id + "/";
         const embed = "https://www.instagram.com/" + kind + "/" + id + "/embed/";
         return (
           <li class="min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-white/5">
