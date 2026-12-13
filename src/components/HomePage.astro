@@ -16,6 +16,7 @@ import Banner from "./Banner.jsx";
 import ProgramHighlights from "./ProgramHighlights.jsx";
 import LatestNews from "./LatestNews.jsx";
 import Gallery from "./Gallery.jsx";
+import InstagramHighlights from "./InstagramHighlights.astro";
 import BlogPosts from "./BlogPosts.astro";
 import { coachFaq } from "../data/coachFaq.js";
 import { articles as sourceArticles } from "../data/articles.js";
@@ -148,6 +149,7 @@ const structuredData = originalStructuredData.map((item) => {
     <ProgramHighlights locale={locale} client:visible items={tr(programHighlights)} />
     <LatestNews locale={locale} client:visible items={tr(latestNews)} />
     <Gallery locale={locale} client:visible images={tr(galleryImages)} />
+    <InstagramHighlights locale={locale} />
     <BlogPosts locale={locale} posts={articles} />
     <Reviews locale={locale} client:visible reviews={tr(googleReviews)} />
     <section id="faq" class="scroll-mt-24 bg-midnight py-16 sm:py-20" aria-labelledby="faq-heading">
